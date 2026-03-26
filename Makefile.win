@@ -1,0 +1,46 @@
+# Project: Car_Rental_Project
+# Makefile created by Embarcadero Dev-C++ 6.3
+
+CPP      = g++.exe -D__DEBUG__
+CC       = gcc.exe -D__DEBUG__
+WINDRES  = windres.exe
+OBJ      = src/main.o src/carManager.o src/inputFunction.o src/io_file.o src/console.o src/rentalManager.o src/listProject.o
+LINKOBJ  = src/main.o src/carManager.o src/inputFunction.o src/io_file.o src/console.o src/rentalManager.o src/listProject.o
+LIBS     = -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib" -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/lib" -static-libgcc -g3
+INCS     = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include"
+CXXINCS  = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include/c++"
+BIN      = Car_Rental_Project.exe
+CXXFLAGS = $(CXXINCS) -g3
+CFLAGS   = $(INCS) -g3
+DEL      = C:\Program Files (x86)\Embarcadero\Dev-Cpp\devcpp.exe INTERNAL_DEL
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${DEL} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+src/main.o: src/main.c
+	$(CC) -c src/main.c -o src/main.o $(CFLAGS)
+
+src/carManager.o: src/carManager.c
+	$(CC) -c src/carManager.c -o src/carManager.o $(CFLAGS)
+
+src/inputFunction.o: src/inputFunction.c
+	$(CC) -c src/inputFunction.c -o src/inputFunction.o $(CFLAGS)
+
+src/io_file.o: src/io_file.c
+	$(CC) -c src/io_file.c -o src/io_file.o $(CFLAGS)
+
+src/console.o: src/console.c
+	$(CC) -c src/console.c -o src/console.o $(CFLAGS)
+
+src/rentalManager.o: src/rentalManager.c
+	$(CC) -c src/rentalManager.c -o src/rentalManager.o $(CFLAGS)
+
+src/listProject.o: src/listProject.c
+	$(CC) -c src/listProject.c -o src/listProject.o $(CFLAGS)
